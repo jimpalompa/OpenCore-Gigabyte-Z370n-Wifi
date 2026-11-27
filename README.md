@@ -46,7 +46,7 @@ Begin by loading optimized default options, then make sure settings are as below
 | Menu                             | Name                            | Option       | Comment                                |
 | -------------------------------- | ------------------------------- | ------------ | -------------------------------------- |
 | **Save & Exit**                  | Load Optimized Defaults         | Yes          | _Begin with default settings_          |
-| **M.I.T.** <br>`Advanced Memory` | Extreme Memory Profile          | Profile1     | _Personal preference_                  |
+| **M.I.T.** <br>`Advanced Memory` | Extreme Memory Profile          | Disabled     | _Personal preference_                  |
 | **BIOS**                         | Boot Option #1                  | OpenCore     | _Disable other boot options if needed_ |
 |                                  | Fast Boot                       | Disabled     | _**Recommended \***_                   |
 |                                  | Windows 8/10 Features           | Windows 8/10 | _**Recommended \***_                   |
