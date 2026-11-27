@@ -70,6 +70,7 @@ Begin by loading optimized default options, then make sure settings are as below
 |                                  | DVMT Pre-Allocated **           | 64M          | _**Recommended \***_                   |
 |                                  | DVMT Total Gfx Mem **           | 256M         |                                        |
 |                                  | IOAPIC 24-119 Entries           | Enabled      |                                        |
+|                                  | Wake on LAN Enable              | Enabled      |                                        |
 | **Power**                        | ErP                             | Enabled      | _Personal preference_                  |
 |                                  | RC6(Render Standby)             | Disabled     | _Personal preference_                  |
 | **Hidden**                       | CFG Lock                        | Disabled     | _Hidden in BIOS ****_                  |
