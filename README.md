@@ -69,7 +69,7 @@ Begin by loading optimized default options, then make sure settings are as below
 |                                  | Internal Graphics               | Enabled      | _For computing tasks only_             |
 |                                  | DVMT Pre-Allocated **           | 64M          | _**Recommended \***_                   |
 |                                  | DVMT Total Gfx Mem **           | 256M         |                                        |
-|                                  | Wake on LAN Enable              | Enabled      |                                        |
+|                                  | Wake on LAN Enable              | Enabled      | _Personal preference_                  |
 |                                  | IOAPIC 24-119 Entries           | Enabled      |                                        |
 | **Power**                        | ErP                             | Enabled      | _Personal preference_                  |
 |                                  | RC6(Render Standby)             | Disabled     | _Personal preference_                  |
