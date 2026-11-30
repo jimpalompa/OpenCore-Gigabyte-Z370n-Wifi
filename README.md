@@ -41,45 +41,38 @@ Remember to read the [anti-hackintosh buyers guide](https://dortania.github.io/A
 ## BIOS setup
 Begin by loading optimized default options, then make sure settings are as below.
 
+✅ = Dortania recommendation, from the OpenCore Install Guide, [Coffee Lake: Intel BIOS settings](https://dortania.github.io/OpenCore-Install-Guide/config.plist/coffee-lake.html#intel-bios-settings), plus the iGPU and dGPU settings.<br>
+🟠 = Personal preference: my own choice for this build, not needed to boot macOS.
+
 **Version F14**
 
-| Menu                             | Name                            | Option       | Comment                                |
-| -------------------------------- | ------------------------------- | ------------ | -------------------------------------- |
-| **Save & Exit**                  | Load Optimized Defaults         | Yes          | _Begin with default settings_          |
-| **M.I.T.** <br>`Advanced Memory` | Extreme Memory Profile          | Disabled     | _Personal preference_                  |
-| **BIOS**                         | Boot Option #1                  | OpenCore     | _Disable other boot options if needed_ |
-|                                  | Fast Boot                       | Disabled     | _**Recommended \***_                   |
-|                                  | Windows 8/10 Features           | Windows 8/10 | _**Recommended \***_                   |
-|                                  | CSM Support                     | Disabled     | _**Recommended \***_                   |
-| `Secure Boot`                    | Secure Boot                     | Disabled     | _**Recommended \***_                   |
-| **Peripherals**                  | Initial Display Output          | PCIe 1 Slot  | _This build has a dGPU_                |
-|                                  | Above 4G Decoding               | Enabled      | _**Recommended \***_                   |
-|                                  | Re-Size BAR Support             | Disabled     | _macOS gets nothing from it ***_       |
-|                                  | RGB Fusion                      | Off          | _Personal preference_                  |
-|                                  | Intel Platform Trust Technology | Disabled     | _**Recommended \***_                   |
-|                                  | SW Guard Extens. (SGX)          | Disabled     | _**Recommended \***_                   |
-| `Trusted Computing`              | Security Device Support         | Disabled     | _**Recommended \***_                   |
-| `USB Configuration`              | Legacy USB Support              | Enabled      |                                        |
-| `USB Configuration`              | XHCI Hand-off                   | Enabled      | _**Recommended \***_                   |
-| `USB Configuration`              | USB Mass Storage Driver Support | Enabled      |                                        |
-| `USB Configuration`              | Port 60/64 Emulation            | Disabled     |                                        |
-| `Network Stack Configuration`    | Network Stack                   | Disabled     |                                        |
-| `SATA And RST Configuration`     | SATA Mode Selection             | AHCI         | _**Recommended \***_                   |
-| **Chipset**                      | VT-d                            | Disabled     | _**Recommended \***_                   |
-|                                  | Internal Graphics               | Enabled      | _For computing tasks only_             |
-|                                  | DVMT Pre-Allocated **           | 64M          | _**Recommended \***_                   |
-|                                  | DVMT Total Gfx Mem **           | 256M         |                                        |
-|                                  | Wake on LAN Enable              | Enabled      | _Personal preference_                  |
-|                                  | IOAPIC 24-119 Entries           | Enabled      |                                        |
-| **Power**                        | ErP                             | Enabled      | _Personal preference_                  |
-|                                  | RC6(Render Standby)             | Disabled     | _Personal preference_                  |
-| **Hidden**                       | CFG Lock                        | Disabled     | _Hidden in BIOS ****_                  |
-| **Save & Exit**                  | Save & Exit Setup               | Yes          | _Save BIOS and reset_                  |
+| Menu                                        | Name                                  | Option       | Why | Comment                                                                                      |
+| ------------------------------------------- | ------------------------------------- | ------------ | :-: | -------------------------------------------------------------------------------------------- |
+| **Save & Exit**                             | Load Optimized Defaults               | Yes          |     | _Begin with default settings_                                                                |
+| **M.I.T.** <br>`Advanced CPU Core Settings` | Hyper-Threading Technology            | Auto         | ✅  | _Auto keeps it on_                                                                           |
+| `Advanced Memory Settings`                  | Extreme Memory Profile(X.M.P.)        | Disabled     | 🟠  | _Same 2133 MHz on this kit_                                                                  |
+| **BIOS**                                    | Fast Boot                             | Disabled     | ✅  |                                                                                              |
+|                                             | Windows 8/10 Features                 | Windows 8/10 | ✅  |                                                                                              |
+|                                             | CSM Support                           | Disabled     | ✅  |                                                                                              |
+| `Secure Boot`                               | Secure Boot                           | Disabled     | ✅  |                                                                                              |
+| **Peripherals**                             | Initial Display Output                | PCIe 1 Slot  | ✅  | _This build has a dGPU_                                                                      |
+|                                             | Above 4G Decoding                     | Enabled      | ✅  |                                                                                              |
+|                                             | Re-Size BAR Support                   | Disabled     | 🟠  | _No use in macOS; if Enabled, `ResizeAppleGpuBars` must be `0`_                              |
+|                                             | RGB Fusion                            | Off          | 🟠  |                                                                                              |
+|                                             | Intel Platform Trust Technology (PTT) | Disabled     | ✅  |                                                                                              |
+|                                             | SW Guard Extensions (SGX)             | Disabled     | ✅  |                                                                                              |
+| `Trusted Computing`                         | Security Device Support               | Disable      | ✅  | _Keeps TPM off_                                                                              |
+| `USB Configuration`                         | XHCI Hand-off                         | Enabled      | ✅  |                                                                                              |
+| `SATA And RST Configuration`                | SATA Mode Selection                   | AHCI         | ✅  |                                                                                              |
+| **Chipset**                                 | VT-d                                  | Disabled     | ✅  |                                                                                              |
+|                                             | Internal Graphics                     | Enabled      | ✅  | _Keeps the iGPU on, headless, for compute only_                                              |
+|                                             | DVMT Pre-Allocated                    | 64M          | ✅  | _Shown after Internal Graphics Enabled is saved_                                             |
+|                                             | Wake on LAN Enable                    | Enabled      | 🟠  | _Wake on LAN_                                                                                |
+| **Power**                                   | ErP                                   | Enabled      | 🟠  | _Keeps USB devices dark when off; Wake on LAN still works_                                   |
+| **Not in the menu**                         | CFG Lock                              | Disabled     | ✅  | _Unlocked with setup_var, see [CFG Lock](#cfg-lock). Locks again on Load Optimized Defaults_ |
+| **Save & Exit**                             | Save & Exit Setup                     | Yes          |     | _Save BIOS and reset_                                                                        |
 
-<sup>_* As recommended in OpenCore install guide, [Coffee Lake: Intel BIOS settings](https://dortania.github.io/OpenCore-Install-Guide/config.plist/coffee-lake.html#intel-bios-settings)._</sup><br>
-<sup>_** You need to set Internal Graphics > Enabled, then Save & Exit Setup before these options are available. Enter BIOS setup again and confirm settings._</sup><br>
-<sup>_*** If you enable Re-Size BAR anyway, macOS will not boot unless you set Booter > Quirks > ResizeAppleGpuBars to `0`._</sup><br>
-<sup>_**** Not in the BIOS menu on F14. It must be unlocked once with a shell command, since this EFI has the AppleXcpmCfgLock quirk turned off. See [CFG Lock](#cfg-lock)._</sup>
+Every BIOS setting, with its default and the value used: [BIOS.md](BIOS.md)
 
 ## CFG Lock
 
