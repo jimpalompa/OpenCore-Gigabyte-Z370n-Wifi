@@ -27,7 +27,7 @@ Remember to read the [anti-hackintosh buyers guide](https://dortania.github.io/A
 | HDD         | WD             | Green 3TB 3.5" <sup>x1</sup> <br>Green 2TB 3.5" <sup>x1</sup>                                        | native                                                                                                                                                 |                                 |
 | Wifi        | Intel          | AC 8265NGW <sup>802.11ac</sup>                                                                       | [AirportItlwm](https://github.com/OpenIntelWireless/itlwm)                                                                                             | _Disabled **_                   |
 | Bluetooth   | Intel          | AC 8265NGW <sup>v4.2</sup>                                                                           | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) <br>[BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM) |                                 |
-| Ethernet    | Intel          | I219-V <sup>bottom port</sup> ~~<br>I211-AT <sup>top port</sup>~~                                    | [IntelMausi](https://github.com/acidanthera/IntelMausi)                                                                                                | _Only using I219-V ***_         |
+| Ethernet    | Intel          | I219-V <sup>bottom port</sup> <br>I211-AT <sup>top port</sup>                                        | [IntelMausi](https://github.com/acidanthera/IntelMausi) <br>[AppleIGB](https://github.com/corneliswest/AppleIGB)                                       |                                 |
 | Audio       | Realtek        | ALC1220                                                                                              | [AppleALC](https://github.com/acidanthera/AppleALC)                                                                                                    | _Layout-ID 5_                   |
 | PSU         | Corsair        | RM750X V2 750W                                                                                       |                                                                                                                                                        |                                 |
 | Case        | Fractal Design | Pop Mini Silent                                                                                      |                                                                                                                                                        |                                 |
@@ -35,8 +35,7 @@ Remember to read the [anti-hackintosh buyers guide](https://dortania.github.io/A
 | Display     | Dell           | U2723QE 27" <br>U2722DE 27" <br>P2422H 24"                                                           |                                                                                                                                                        |                                 |
 
 <sup>_* Extra drivers needed when dualbooting with Linux, [Dualbooting with Linux](https://dortania.github.io/OpenCore-Multiboot/oc/linux.html#method-a-openlinuxboot) using method A._</sup><br>
-<sup>_** Wifi stopped working after Sequoia update, see [known issues](#known-issues)._</sup><br>
-<sup>_*** Top ethernet port stopped working after Monterey update, see [known issues](#known-issues)._</sup>
+<sup>_** Wifi stopped working after Sequoia update, see [known issues](#known-issues)._</sup>
 
 ## BIOS setup
 Begin by loading optimized default options, then make sure settings are as below.
@@ -140,32 +139,20 @@ For audio layout I used **layout-ID 5**, it seemed most appropriate. Layout-ID 3
 <sup>_* The only difference between these layouts is that layout5.xml has the key MaximumBootBeepValue, value 64. It also has different PathMapID for SPDIFOut. To use S/PDIF with this motherboard however, you need to connect an expansion card, which I don't have, so I can't test it._</sup>
 
 ## What works?
-Almost everything works. ~~Wifi~~ and bluetooth (using the internal Intel card), dGPU + iGPU acceleration, multiple displays, HDMI audio. Bottom Ethernet port, all USB ports (only some are enabled) including USB-C, all Audio ports. Sleep and wake, ~~AirDrop/Handoff/Continuity~~, iMessage, FaceTime and other iServices. Only a [few minor things](#known-issues) do not work fully.
+Almost everything works. ~~Wifi~~ and bluetooth (using the internal Intel card), dGPU + iGPU acceleration, multiple displays, HDMI audio. Both Ethernet ports, all USB ports (only some are enabled) including USB-C, all Audio ports. Sleep and wake, ~~AirDrop/Handoff/Continuity~~, iMessage, FaceTime and other iServices. Only a [few minor things](#known-issues) do not work fully.
 
 ## Known issues
 - [ ] TRIM during boot takes a long while if it's activated.
 
 <sup>_Samsung SSDs are not macOS TRIM-supported. Fixed by setting key SetApfsTrimTimeout to 0. Build now boots instantaneously._</sup>
 
-- [ ] Wifi stopped working after Sequoia update.
+- [ ] Wifi/AirDrop/Handoff/Continuity stopped working after Sequoia update.
 
-<sup>_macOS no longer natively supports any wireless cards. The latest AirportItlwm (v2.3.0) only has builds up to Sonoma 14.4, so the kext is kept in the EFI but disabled in config.plist. Enable it again if a Sequoia build is released._</sup>
-
-- [ ] AirDrop/Handoff/Continuity stopped working after Sonoma update.
-
-<sup>_macOS no longer natively supports any wireless cards. Perhaps future drivers will solve the issue?_</sup>
-
-- [ ] Continuity Camera does not work wirelessly, only works with USB connection.
-
-<sup>_macOS no longer natively supports any wireless cards. Perhaps future drivers will solve the issue?_</sup>
+<sup>_macOS no longer natively supports any wireless cards. The latest AirportItlwm (v2.3.0) only has builds up to Sonoma 14.4, so the kext is kept in the EFI but disabled in config.plist. Enable it again if a Sequoia build is released. Continuity Camera still works with a USB connection._</sup>
 
 - [ ] macOS updates download the full installer instead of a small delta update.
 
 <sup>_BlueToolFixup patches `/usr/sbin/BlueTool` in memory, so the delta update fails its file check and macOS falls back to the full installer. To get the small update, disable BlueToolFixup.kext in config.plist during the update (use a USB keyboard), then enable it again._</sup>
-
-- [ ] I211-AT top ethernet port stopped working after Monterey update. It shows up in Network settings, but can't connect to anything.
-
-<sup>_I don't mind this, since I'm only using one ethernet port. There are some pre-releases of kexts to get the second port working, but I chose not to use them due to instability._</sup>
 
 - [ ] System hangs with Windows Memory integrity enabled.
 
